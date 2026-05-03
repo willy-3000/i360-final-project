@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Academy Awards Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <button class="toggle" id="navToggle">☰</button>
+        <ul id="navLinks">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('quiz') }}">Trivia</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('other_trivia') }}">Other Trivia</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="homebox">
+            <div class="hometext">
+                <h1>About me!</h1>
+                <p>As a movie lover, I wanted to make a website that allowed for people to test their movie knowledge
+                    especially when it comes to the most esteemed awards in the media.</p>
+            </div>
+
+            <div class="homeimage">
+                <img src="{{ url_for('static', filename='images/oscarssidney.webp') }}"
+                    alt="Sidney Poitier holding his Oscar">
+            </div>
+        </div>
+        <div class="homebox flipped">
+            <div class="hometext">
+                <p>In creating this website my goal was to make something that I myself would genuinely use and find fun
+                    to anyone interested in movies.
+            </div>
+
+            <div class="homeimage">
+                <iframe width="560" height="315"
+                    src="https://www.youtube.com/embed/ymm1Ks1Zf64?si=BMNB4EEIMVxY8p80autoplay=1&mute=1"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+                <figcaption>Al Pacino's Infamous Best Picture Announcement video courtesy of New York Post</figcaption>
+            </div>
+        </div>
+        <div class="homebox">
+            <div class="hometext">
+                <p>Finally, I figured I would share that my favorite movie of all time is ever changing but I would say
+                    right now my favorite is Mishima: A Life in Four Chapters Directed by Paul Schrader. This movie is
+                    unbelievably beautiful and tells the interesting story of writer Yukio Mishima, interweaving tales
+                    of his personal life with stories from his books.</p>
+            </div>
+
+            <div class="homeimage">
+                <img src="{{ url_for('static', filename='images/mishimaposter.jpg') }}"
+                    alt="The movie poster of Mishima: A Life in Four Chapters">
+            </div>
+        </div>
+    </main>
+    <script>
+        const toggle = document.getElementById("navToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        toggle.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+        });
+    </script>
+
+</body>
+
+</html>

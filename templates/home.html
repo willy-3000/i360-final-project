@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <title>Academy Awards Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+    <nav>
+        <button class="toggle" id="navToggle">☰</button>
+        <ul id="navLinks">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('quiz') }}">Trivia</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('other_trivia') }}">Other Trivia</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="homebox">
+            <div class="hometext">
+                <h1>Welcome!</h1>
+                <p>Welcome to the Academy Awards Trivia Site! Within this site you will be able to test your Oscar's
+                    knowledge of who won awards in a given year. As well I have provided some information on other
+                    trivia sites to
+                    keep your knowledge up. So have fun and good luck!</p>
+                <a href="{{ url_for('quiz') }}" class="submit-btn">
+                    Start the Quiz →
+                </a>
+            </div>
+
+            <div class="homeimage">
+                <img src="{{ url_for('static', filename='images/goodwillhunting.avif') }}"
+                    alt="Matt Damon, Ben Affleck and Robin Williams with their Oscars">
+            </div>
+        </div>
+        <div class="homebox flipped">
+            <div class="hometext">
+                <p>Movie trivia is becoming increasingly important in an age where phones have taken over and decreased
+                    the attention span in a lot of young people. This site aims to combat that and focus on a medium
+                    that works on the focus of the viewer</p>
+            </div>
+            <div class="homeimage">
+                <img src="{{ url_for('static', filename='images/oscarsbong.avif') }}"
+                    alt="Director Bong Joon-Ho making his 2 Oscar Award's Kiss">
+            </div>
+        </div>
+        <div class="homebox">
+            <div class="hometext">
+                <p>Make sure to tune into the Oscar's every March and watch movies the whole year to best guess what
+                    movies will be up for the awards! As well make sure that you keep up with the every changing rules
+                    of the Academy Awards.</p>
+            </div>
+            <div class="homeimage">
+                <img src="{{ url_for('static', filename='images/oscarsselfie.webp') }}"
+                    alt="The Iconic Oscar Selfie including tons of famous actors of the year.">
+            </div>
+        </div>
+    </main>
+    <script>
+        const toggle = document.getElementById("navToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        toggle.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+        });
+    </script>
+
+</body>
+
+</html>

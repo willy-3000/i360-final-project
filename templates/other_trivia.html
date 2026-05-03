@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Academy Awards Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <button class="toggle" id="navToggle">☰</button>
+        <ul id="navLinks">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('quiz') }}">Trivia</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('other_trivia') }}">Other Trivia</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="homebox">
+            <div class="hometext">
+                <h1>Other Trivia!</h1>
+                <h2>Cine2Nerdle</h2>
+                <p>Cine2Nerdle is a website that features a few different games, but the main one is their puzzle mode.
+                    Given a 4x4 grid the player must move around tiles to describe 4 different movies. But there is a
+                    twist! There is a secret 5th movie that can be made up of one clue from each other movie.</p>
+                <a href="https://www.cinenerdle2.app/" class="submit-btn">
+                    Cine2Nerdle →
+                </a>
+            </div>
+
+            <div class="homeimage">
+                <img src="{{ url_for('static', filename='images/cine2nerdle.png') }}"
+                    alt="An overlay of a game of Cine2Nerdle">
+            </div>
+        </div>
+        <div class="homebox flipped">
+            <div class="hometext">
+                <h2>Framed</h2>
+                <p>Framed is a game that will show the player a frame of a movie and have them guess what it is. Given
+                    six guesses you must figure out what movie it is, but the images reveal more of the movie. So by the
+                    6th guess you are given the main character in the film.</p>
+                <a href="https://www.framed.wtf" class="submit-btn">
+                    Framed →
+                </a>
+            </div>
+
+            <div class="homeimage">
+                <img src="{{ url_for('static', filename='images/framedgame.png') }}"
+                    alt="An overlay of a game of Framed">
+            </div>
+        </div>
+        <div class="homebox">
+            <div class="hometext">
+                <h2>Movie Grid</h2>
+                <p>Movie Grid is a game that gives the player a 3x3 grid in which they must input movies that fit for
+                    the categories on the side. These categories can range from things such as a time range,
+                    actors/actresses or genre.</p>
+                <a href="https://www.moviegrid.io" class="submit-btn">
+                    Movie Grid →
+                </a>
+            </div>
+
+            <div class="homeimage">
+                <img src="{{ url_for('static', filename='images/moviegrid.png') }}"
+                    alt="An overlay of a game of Movie Grid">
+            </div>
+        </div>
+    </main>
+    <script>
+        const toggle = document.getElementById("navToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        toggle.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+        });
+    </script>
+
+</body>
+
+</html>
